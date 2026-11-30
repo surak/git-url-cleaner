@@ -23,6 +23,8 @@ input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radi
 pre { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; }
 h2 { margin-top:40px; }
 a { color:var(--accent); }
+.dl { display:flex; flex-wrap:wrap; gap:12px; }
+.btn { display:inline-block; padding:12px 18px; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
 </style>
 </head>
 <body>
@@ -37,6 +39,11 @@ a { color:var(--accent); }
     <input id="in" value="git@github.com:codecrafters-io/build-your-own-x.git" spellcheck="false">
     <div class="out" id="out"></div>
   </div>
+
+  <p class="dl">
+    <a class="btn" href="https://github.com/surak/git-url-cleaner/releases/latest/download/Git-URL-Cleaner-Safari.zip">Download for Safari (macOS)</a>
+    <a class="btn" href="https://github.com/surak/git-url-cleaner/releases/latest/download/Git-URL-Cleaner-Chrome.zip">Download for Chrome</a>
+  </p>
 
   <h2>What it converts</h2>
 <pre>git@host:group/repo.git            →  https://host/group/repo
@@ -53,8 +60,19 @@ git clone git@host:group/repo.git  →  https://host/group/repo</pre>
   </ul>
 
   <h2>Install</h2>
-  <p><strong>Chrome:</strong> <code>chrome://extensions</code> → Developer mode → <em>Load unpacked</em> → the <code>extension/</code> folder.</p>
-  <p><strong>Safari:</strong> open <code>safari/Git URL Cleaner/Git URL Cleaner.xcodeproj</code> in Xcode, run it, then enable the extension in Safari → Settings → Extensions (allow unsigned extensions from the Develop menu for local builds).</p>
+  <h3>Safari</h3>
+  <ol>
+    <li>Download and unzip, move <em>Git URL Cleaner.app</em> to Applications.</li>
+    <li>Right-click the app → <em>Open</em> (it is not notarized, so macOS asks once).</li>
+    <li>Safari → Settings → Advanced → tick <em>Show features for web developers</em>, then Develop → <em>Allow Unsigned Extensions</em>.</li>
+    <li>Safari → Settings → Extensions → enable <em>Git URL Cleaner</em>.</li>
+  </ol>
+  <h3>Chrome / Edge / Brave</h3>
+  <ol>
+    <li>Download and unzip.</li>
+    <li>Open <code>chrome://extensions</code>, enable <em>Developer mode</em>.</li>
+    <li><em>Load unpacked</em> → pick the unzipped folder.</li>
+  </ol>
   <p><a href="https://github.com/surak/git-url-cleaner">Source on GitHub</a></p>
 </main>
 <script src="giturl.js"></script>
