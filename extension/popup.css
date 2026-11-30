@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; }
+body { font: 13px -apple-system, system-ui, sans-serif; width: 340px; margin: 12px; }
+h1 { font-size: 14px; margin: 0 0 8px; }
+input { width: 100%; box-sizing: border-box; padding: 6px; font-family: ui-monospace, monospace; }
+#out { margin: 8px 0; min-height: 1.2em; word-break: break-all; font-family: ui-monospace, monospace; color: #2a7; }
+#out.err { color: #c33; }
+.row { display: flex; gap: 6px; }
+button { flex: 1; padding: 6px; }

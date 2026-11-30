@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Git URL Cleaner",
+  "version": "1.0.0",
+  "description": "Turn git remote URLs (git@host:group/repo.git) into browsable https links.",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Git URL Cleaner" },
+  "background": { "service_worker": "background.js", "scripts": ["giturl.js", "background.js"] },
+  "permissions": ["contextMenus", "clipboardRead"],
+  "omnibox": { "keyword": "git" }
+}

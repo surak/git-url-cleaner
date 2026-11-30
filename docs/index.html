@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git URL Cleaner</title>
+<link rel="icon" href="icon.svg">
+<style>
+:root { --bg:#fafafa; --fg:#1d1d1f; --muted:#666; --card:#fff; --line:#ddd; --accent:#f05032; --ok:#1a8a4a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141414; --fg:#eee; --muted:#999; --card:#1e1e1e; --line:#333; --ok:#4cd087; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 -apple-system, system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
+header { display:flex; align-items:center; gap:16px; }
+header img { width:64px; height:64px; }
+h1 { margin:0; font-size:2rem; }
+.tag { color:var(--muted); margin:4px 0 0; }
+code, input, .out { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin:28px 0; }
+input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); }
+.out { margin-top:12px; word-break:break-all; min-height:1.5em; }
+.out a { color:var(--ok); }
+pre { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; }
+h2 { margin-top:40px; }
+a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.svg" alt="">
+    <div><h1>Git URL Cleaner</h1><p class="tag">A Safari &amp; Chrome extension that turns git remotes into web links.</p></div>
+  </header>
+
+  <div class="card">
+    <label for="in"><strong>Try it</strong></label>
+    <input id="in" value="git@gitlab.jsc.fz-juelich.de:strube1/2026-11-18-sc-bof-talk.git" spellcheck="false">
+    <div class="out" id="out"></div>
+  </div>
+
+  <h2>What it converts</h2>
+<pre>git@host:group/repo.git            →  https://host/group/repo
+host:group/repo.git                →  https://host/group/repo
+ssh://git@host:2222/group/repo.git →  https://host/group/repo
+https://host/group/repo.git        →  https://host/group/repo
+git clone git@host:group/repo.git  →  https://host/group/repo</pre>
+
+  <h2>How to use</h2>
+  <ul>
+    <li><strong>Toolbar popup:</strong> paste a URL (auto-filled from clipboard), press Enter.</li>
+    <li><strong>Right-click</strong> selected text → <em>Open git URL in browser</em>.</li>
+    <li><strong>Chrome address bar:</strong> type <code>git</code>, space, then the URL.</li>
+  </ul>
+
+  <h2>Install</h2>
+  <p><strong>Chrome:</strong> <code>chrome://extensions</code> → Developer mode → <em>Load unpacked</em> → the <code>extension/</code> folder.</p>
+  <p><strong>Safari:</strong> open <code>safari/Git URL Cleaner/Git URL Cleaner.xcodeproj</code> in Xcode, run it, then enable the extension in Safari → Settings → Extensions (allow unsigned extensions from the Develop menu for local builds).</p>
+  <p><a href="https://github.com/surak/git-url-cleaner">Source on GitHub</a></p>
+</main>
+<script src="giturl.js"></script>
+<script>
+const i = document.getElementById("in"), o = document.getElementById("out");
+function upd() {
+  const u = cleanGitUrl(i.value);
+  o.innerHTML = "";
+  if (u) { const a = document.createElement("a"); a.href = a.textContent = u; o.append("→ ", a); }
+  else if (i.value.trim()) o.textContent = "Not a recognizable git URL";
+}
+i.addEventListener("input", upd); upd();
+</script>
+</body>
+</html>
