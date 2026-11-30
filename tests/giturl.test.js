@@ -10,6 +10,8 @@ const cases = [
   ["https://gitlab.jsc.fz-juelich.de/strube1/2026-11-18-sc-bof-talk.git", want],
   ["git://github.com/a/b.git", "https://github.com/a/b"],
   ["git@github.com:group/sub/repo.git/", "https://github.com/group/sub/repo"],
+  ["origin\tgit@gitlab.jsc.fz-juelich.de:strube1/2026-11-18-sc-bof-talk.git (fetch)", want],
+  ["origin    git@gitlab.jsc.fz-juelich.de:strube1/2026-11-18-sc-bof-talk.git (push)", want],
   ["hello world", null],
   ["", null],
 ];

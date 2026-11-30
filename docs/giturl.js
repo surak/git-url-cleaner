@@ -4,9 +4,17 @@
 // ssh://git@host[:port]/g/r.git  -> https://host/g/r
 // git://host/g/r.git             -> https://host/g/r
 // https://host/g/r.git           -> https://host/g/r
+// Also accepts surrounding text, e.g. `git clone <url>` or a
+// `git remote -v` line: `origin  <url> (fetch)`.
 function cleanGitUrl(input) {
   if (typeof input !== "string") return null;
-  let s = input.trim().replace(/^git\s+clone\s+/, "").split(/\s+/)[0];
+  for (const tok of input.trim().split(/\s+/)) {
+    const r = cleanToken(tok);
+    if (r) return r;
+  }
+  return null;
+}
+function cleanToken(s) {
   if (!s) return null;
   let host, path;
   let m = s.match(/^(?:ssh|git|git\+ssh|https?):\/\/(?:[^@\/]+@)?([^\/:]+)(?::\d+)?\/(.+)$/i);

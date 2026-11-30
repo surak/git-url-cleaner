@@ -9,7 +9,7 @@ gitlab.jsc.fz-juelich.de:strube1/2026-11-18-sc-bof-talk.git
 https://gitlab.jsc.fz-juelich.de/strube1/2026-11-18-sc-bof-talk
 ```
 
-Also handles `ssh://git@host:port/…`, `git://…`, `https://…/repo.git`, and a pasted `git clone …` command.
+Also handles `ssh://git@host:port/…`, `git://…`, `https://…/repo.git`, a pasted `git clone …` command, and a `git remote -v` line (`origin  git@host:group/repo.git (fetch)`).
 
 ## Usage
 
